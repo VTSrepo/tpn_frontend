@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@400;600;700&display=swap');
+
+.login-container {
+  max-width: 400px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background: #ffffff;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  font-family: 'Noto Serif Tamil', serif;
+  border-left: 4px solid #9a3412;
+}
+
+.login-container h2 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #9a3412;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid #fff3e0;
+  padding-bottom: 0.5rem;
+}
+
+.login-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.login-container input {
+  padding: 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.25rem;
+  font-size: 1rem;
+  color: #4b5563;
+}
+
+.login-container input:focus {
+  outline: none;
+  border-color: #9a3412;
+  box-shadow: 0 0 0 3px rgba(0, 0, 255, 0.2);
+}
+
+.login-container button {
+  background-color: #9a3412;
+  color: #ffffff;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.login-container button:hover {
+  background-color: #9a3412;
+  color: #0000FF;
+  transform: translateY(-2px);
+}
+
+.error-msg {
+  color: #dc2626;
+  font-size: 0.875rem;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+@media (max-width: 640px) {
+  .login-container {
+    margin: 1rem;
+    padding: 1rem;
+  }
+
+  .login-container h2 {
+    font-size: 1.5rem;
+  }
+
+  .login-container input,
+  .login-container button {
+    font-size: 0.875rem;
+    padding: 0.5rem;
+  }
+}
