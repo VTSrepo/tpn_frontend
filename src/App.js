@@ -25,7 +25,7 @@ const App = () => {
 
   const fetchAddresses = async () => {
     try {
-      const res = await fetch('http://localhost:4002/address');
+      const res = await fetch('http://thepperumanallur.in/address');
       if (!res.ok) throw new Error(`Fetch failed: ${res.statusText}`);
       const data = await res.json();
       console.log('Fetched addresses:', data);
@@ -58,7 +58,7 @@ const App = () => {
       //   fetchAddresses();
       //   navigate('/list');
       // } else {
-        const res = await fetch('http://localhost:4002/address', {
+        const res = await fetch('http://thepperumanallur.in/address', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({address:data})
@@ -74,11 +74,7 @@ const App = () => {
       alert(`Failed to ${editingIndex !== null ? 'update' : 'add'} address: ${err.message}`);
     }
   };
-
-  const handleEdit = (index) => {
-    setEditingIndex(index);
-    navigate('/form');
-  };
+  
 
   const handleDelete = async (index) => {
     try {
@@ -98,7 +94,7 @@ const App = () => {
 
   const handleLogin = (credentials) => {
     console.log(credentials);
-    setIsAuthenticated(credentials);
+    setIsAuthenticated(credentials);    
   };
 
   const handleLogout = () => {
@@ -119,8 +115,7 @@ const App = () => {
           element={
             <ProtectedRoute isAuthenticated={isAuthenticated}>
               <AddressFormPage
-                onSubmit={handleAddOrUpdate}
-                editingAddress={editingIndex !== null ? addresses[editingIndex] : null}
+                onSubmit={handleAddOrUpdate}                
               />
             </ProtectedRoute>
           }
@@ -131,7 +126,7 @@ const App = () => {
             <ProtectedRoute isAuthenticated={isAuthenticated}>
               <AddressListPage
                 addresses={addresses}
-                onEdit={handleEdit}
+                //onEdit={handleEdit}
                 onDelete={handleDelete}
               />
             </ProtectedRoute>

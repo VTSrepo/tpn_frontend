@@ -22,18 +22,19 @@ function LoginForm({ onLogin }) {
     e.preventDefault();
 
     try {
-      const response = await axios.post('http://localhost:4002/login', {user:{
+      const response = await axios.post('http://thepperumanallur.in/login', {user:{
         user_id: userId,
         pwd: pwd,
       }});
 
       setMessage(response.data.message || 'Login successful!');
+      localStorage.setItem('user', JSON.stringify(response.data.user))
       setError(false);
        onLogin(true);
 
       // 🚀 Redirect after success
       setTimeout(() => {
-        navigate('/form');
+        navigate('/list');
       }, 1000); // optional delay to show success message
     } catch (err) {
       setMessage(err.response?.data?.message || 'Login failed.');

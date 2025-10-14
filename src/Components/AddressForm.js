@@ -8,10 +8,12 @@ import {
   Box
 } from '@mui/material';
 
-import { useNavigate } from 'react-router-dom';
+import { useNavigate,useLocation  } from 'react-router-dom';
 
-const AddressForm = ({ onSubmit, editingAddress }) => {
+const AddressForm = ({ onSubmit }) => {
   const navigate = useNavigate();
+   const location = useLocation();
+  const editingAddress = location.state?.editingAddress;
   const [isFormValid, setIsFormValid] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
@@ -23,7 +25,8 @@ const AddressForm = ({ onSubmit, editingAddress }) => {
     country: '',
     pincode: '',
     phone: '',
-    pan: ''
+    pan: '',
+    org_id:JSON.parse(localStorage.getItem('user'))?.org_id
   });
   
 
@@ -51,7 +54,19 @@ const AddressForm = ({ onSubmit, editingAddress }) => {
 
   const handleCancel = () => {
     resetForm();
-     navigate('/home');
+    setFormData({
+    name: '',
+    receipt_name: '',
+    address1: '',
+    address2: '',
+    address3: '',
+    city: '',
+    country: '',
+    pincode: '',
+    phone: '',
+    pan: ''
+  })
+     navigate('/list');
   };
 
   const resetForm = () => {

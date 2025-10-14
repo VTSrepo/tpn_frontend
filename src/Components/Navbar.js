@@ -13,7 +13,7 @@ const Navbar = ({ isAuthenticated, onLogout }) => (
       <Link to="/home">Home</Link>
       {isAuthenticated ? (
         <>
-          <Link to="/form">Address Form</Link>
+          {/* <Link to="/form">Address Form</Link> */}
           <Link to="/list">Address List</Link>
           <Link to="/logout" onClick={onLogout}>Logout</Link>
         </>
